@@ -50,32 +50,34 @@ export class GildedRose {
 
   updateQuality() {
     for (const item of this.items) {
+      if (this.isSulfuras(item)) {
+        continue;
+      }
+
       if (!this.isAgedBrie(item) && !this.isBackstagePass(item)) {
-        if (!this.isSulfuras(item)) {
-          this.decreaseQuality(item);
-        }
+        this.decreaseQuality(item);
       } else {
         this.increaseQuality(item);
+
         if (this.isBackstagePass(item)) {
           if (item.sellIn < 11) {
             this.increaseQuality(item);
           }
+
           if (item.sellIn < 6) {
             this.increaseQuality(item);
           }
         }
       }
-      if (!this.isSulfuras(item)) {
-        item.sellIn = item.sellIn - 1;
-      }
+
+      item.sellIn = item.sellIn - 1;
+
       if (item.sellIn < 0) {
         if (!this.isAgedBrie(item)) {
           if (!this.isBackstagePass(item)) {
-            if (!this.isSulfuras(item)) {
-              this.decreaseQuality(item);
-            }
+            this.decreaseQuality(item);
           } else {
-            item.quality = item.quality - item.quality
+            item.quality = item.quality - item.quality;
           }
         } else {
           this.increaseQuality(item);
