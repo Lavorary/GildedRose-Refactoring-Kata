@@ -13,6 +13,7 @@ export class Item {
 const AGED_BRIE = 'Aged Brie';
 const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
 const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+const CONJURED_PREFIX = 'Conjured';
 const MAX_QUALITY = 50;
 const MIN_QUALITY = 0;
 
@@ -36,9 +37,17 @@ export class GildedRose {
     return item.name === SULFURAS;
   }
 
-  private decreaseQuality(item: Item): void {
+  private isConjured(item: Item): boolean {
+    return item.name.startsWith(CONJURED_PREFIX);
+  }
+
+  private degradeRate(item: Item): number {
+    return this.isConjured(item) ? 2 : 1;
+  }
+
+  private decreaseQuality(item: Item, amount = 1): void {
     if (item.quality > MIN_QUALITY) {
-      item.quality = item.quality - 1;
+      item.quality = Math.max(MIN_QUALITY, item.quality - amount);
     }
   }
 
@@ -55,7 +64,7 @@ export class GildedRose {
       }
 
       if (!this.isAgedBrie(item) && !this.isBackstagePass(item)) {
-        this.decreaseQuality(item);
+        this.decreaseQuality(item, this.degradeRate(item));
       } else {
         this.increaseQuality(item);
 
@@ -75,7 +84,7 @@ export class GildedRose {
       if (item.sellIn < 0) {
         if (!this.isAgedBrie(item)) {
           if (!this.isBackstagePass(item)) {
-            this.decreaseQuality(item);
+            this.decreaseQuality(item, this.degradeRate(item));
           } else {
             item.quality = item.quality - item.quality;
           }
