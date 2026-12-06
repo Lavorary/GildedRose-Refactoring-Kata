@@ -25,47 +25,47 @@ export class GildedRose {
   }
 
   updateQuality() {
-    for (let i = MIN_QUALITY; i < this.items.length; i++) {
-      if (this.items[i].name != AGED_BRIE && this.items[i].name != BACKSTAGE_PASSES) {
-        if (this.items[i].quality > MIN_QUALITY) {
-          if (this.items[i].name != SULFURAS) {
-            this.items[i].quality = this.items[i].quality - 1
+    for (const item of this.items) {
+      if (item.name !== BACKSTAGE_PASSES) {
+        if (item.quality > MIN_QUALITY) {
+          if (item.name !== SULFURAS) {
+            item.quality = item.quality - 1
           }
         }
       } else {
-        if (this.items[i].quality < MAX_QUALITY) {
-          this.items[i].quality = this.items[i].quality + 1
-          if (this.items[i].name == BACKSTAGE_PASSES) {
-            if (this.items[i].sellIn < 11) {
-              if (this.items[i].quality < MAX_QUALITY) {
-                this.items[i].quality = this.items[i].quality + 1
+        if (item.quality < MAX_QUALITY) {
+          item.quality = item.quality + 1
+          if (item.name === BACKSTAGE_PASSES) {
+            if (item.sellIn < 11) {
+              if (item.quality < MAX_QUALITY) {
+                item.quality = item.quality + 1
               }
             }
-            if (this.items[i].sellIn < 6) {
-              if (this.items[i].quality < MAX_QUALITY) {
-                this.items[i].quality = this.items[i].quality + 1
+            if (item.sellIn < 6) {
+              if (item.quality < MAX_QUALITY) {
+                item.quality = item.quality + 1
               }
             }
           }
         }
       }
-      if (this.items[i].name != SULFURAS) {
-        this.items[i].sellIn = this.items[i].sellIn - 1;
+      if (item.name !== SULFURAS) {
+        item.sellIn = item.sellIn - 1;
       }
-      if (this.items[i].sellIn < MIN_QUALITY) {
-        if (this.items[i].name != AGED_BRIE) {
-          if (this.items[i].name != BACKSTAGE_PASSES) {
-            if (this.items[i].quality > MIN_QUALITY) {
-              if (this.items[i].name != SULFURAS) {
-                this.items[i].quality = this.items[i].quality - 1
+      if (item.sellIn < MIN_QUALITY) {
+        if (item.name !== AGED_BRIE) {
+          if (item.name !== BACKSTAGE_PASSES) {
+            if (item.quality > MIN_QUALITY) {
+              if (item.name !== SULFURAS) {
+                item.quality = item.quality - 1
               }
             }
           } else {
-            this.items[i].quality = this.items[i].quality - this.items[i].quality
+            item.quality = item.quality - item.quality
           }
         } else {
-          if (this.items[i].quality < MAX_QUALITY) {
-            this.items[i].quality = this.items[i].quality + 1
+          if (item.quality < MAX_QUALITY) {
+            item.quality = item.quality + 1
           }
         }
       }
