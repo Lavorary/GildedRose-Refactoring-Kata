@@ -9,6 +9,7 @@ final class GildedRose
     private const AGED_BRIE = 'Aged Brie';
     private const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+    private const CONJURED_PREFIX = 'Conjured';
     private const MIN_QUALITY = 0;
     private const MAX_QUALITY = 50;
 
@@ -27,10 +28,20 @@ final class GildedRose
         return $item->name === self::BACKSTAGE_PASSES;
     }
 
-    private function decreaseQuality(Item $item): void
+    private function isConjured(Item $item): bool
     {
-        if ($item->quality . self::MIN_QUALITY) {
-            $item->quality = $item->quality - 1;
+        return str_starts_with($item->name, self::CONJURED_PREFIX);
+    }
+
+    private function degradeRate(Item $item): int
+    {
+        return $this->isConjured($item) ? 2 : 1;
+    }
+
+    private function decreaseQuality(Item $item, int $amount = 1): void
+    {
+        if ($item->quality > self::MIN_QUALITY) {
+            $item->quality = max(self::MIN_QUALITY, $item->quality - $amount);
         }
     }
 
@@ -59,7 +70,7 @@ final class GildedRose
             }
 
             if (!$this->isAgedBrie($item) && !$this->isBackstagePass($item)) {
-                $this->decreaseQuality($item);
+                $this->decreaseQuality($item, $this->degradeRate($item));
             } else {
                 $this->increaseQuality($item);
 
@@ -79,7 +90,7 @@ final class GildedRose
             if ($item->sellIn < 0) {
                 if (!$this->isAgedBrie($item)) {
                     if (!$this->isBackstagePass($item)) {
-                        $this->decreaseQuality($item);
+                        $this->decreaseQuality($item, $this->degradeRate($item));
                     } else {
                         $item->quality = $item->quality - $item->quality;
                     }
